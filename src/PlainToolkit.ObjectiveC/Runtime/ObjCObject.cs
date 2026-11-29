@@ -5,14 +5,17 @@ using PlainToolkit.ObjectiveC.Native;
 namespace PlainToolkit.ObjectiveC.Runtime;
 
 [StructLayout(LayoutKind.Sequential)]
-public readonly record struct ObjCObject
+public struct ObjCObject
 {
-    [Obsolete("")]
-    public ObjCClass Isa { get; init; }
+    /// <summary>
+    /// A pointer to the class definition of which this object is an instance.
+    /// </summary>
+    [Obsolete("deprecated")]
+    private ObjCClass Isa { get; init; }
 }
 
 /// <summary>
-/// 表示一个 Objective-C 对象（<c>id</c>）句柄的只读包装。
+/// A pointer to an instance of a class.
 /// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public readonly record struct ObjCId : IPointer

@@ -34,6 +34,10 @@
     <None Update="PlainToolkit.ObjectiveC.targets" Pack="true" PackagePath="build/;buildTransitive/" />
     <None Include="../../README.md" Pack="true" PackagePath="README.md" />
   </ItemGroup>
+  
+  <ItemGroup>
+    <Folder Include="Lifecycle\" />
+  </ItemGroup>
 
   <Target Name="PackObjectiveCGenerator" BeforeTargets="_GetPackageFiles">
     <MSBuild Projects="../PlainToolkit.ObjectiveC.SourceGenerators/PlainToolkit.ObjectiveC.SourceGenerators.csproj"
